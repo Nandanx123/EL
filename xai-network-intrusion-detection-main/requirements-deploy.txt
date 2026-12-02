@@ -1,0 +1,17 @@
+# Windows-friendly dashboard runtime. Live packet capture is optional and is
+# installed separately from requirements-live.txt after Npcap is installed.
+numpy>=2.0,<3
+pandas>=2.2,<4
+scipy>=1.13,<2
+# The committed scaler and Random Forest artifacts were serialized with 1.8.0.
+# Keep the runtime aligned with their training version to avoid pickle drift.
+scikit-learn==1.8.0
+xgboost>=2.1,<4
+shap>=0.46,<1
+joblib>=1.4,<2
+plotly>=5.22,<7
+pyarrow>=19,<30
+streamlit>=1.40,<2
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+python-dotenv>=1.0,<2

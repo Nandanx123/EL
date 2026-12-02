@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 280px; margin: 0; padding: 18px; background: #07120b; color: #d9ffe4; font: 14px "Segoe UI", Arial, sans-serif; }
+    h1 { margin: 0 0 10px; color: #62ff8b; font-size: 17px; letter-spacing: 1px; }
+    p { color: #a9c5b0; line-height: 1.45; }
+    button { width: 100%; margin-top: 9px; padding: 9px; border: 1px solid #3e9d59; border-radius: 6px; background: #0e2516; color: #d9ffe4; cursor: pointer; }
+    #status { min-height: 18px; margin: 12px 0 0; color: #c1ff75; font-size: 12px; line-height: 1.35; }
+    #status.error { color: #ff8b98; }
+  </style>
+</head>
+<body>
+  <h1>SENTINELX</h1>
+  <p>Monitors visited domains through your local SentinelX sensor. It does not send full URLs or page content.</p>
+  <button id="test">Test notification</button>
+  <button id="dashboard">Open SentinelX dashboard</button>
+  <div id="status" role="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

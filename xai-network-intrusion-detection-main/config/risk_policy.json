@@ -1,0 +1,35 @@
+{
+  "family_baselines": {
+    "ddos": 72,
+    "dos": 72,
+    "web attack": 72,
+    "brute": 62,
+    "scan": 45,
+    "recon": 45,
+    "default": 52
+  },
+  "unknown_anomaly_baseline": 48,
+  "indicator_weights": {
+    "port_scan": 18,
+    "packet_rate": 14,
+    "byte_rate": 10,
+    "auth_burst": 20,
+    "ddos_fan_in": 24,
+    "web_flow_burst": 12
+  },
+  "priority_thresholds": {
+    "medium": 35,
+    "high": 65,
+    "critical": 85
+  },
+  "asset_criticality_base_multiplier": 0.8,
+  "asset_criticality_step_multiplier": 0.1,
+  "internet_facing_bonus": 8,
+  "correlation_repeat_points": 5,
+  "correlation_repeat_cap": 12,
+  "correlation_total_cap": 20,
+  "correlation_new_source_bonus": 8,
+  "correlation_new_sensor_bonus": 5,
+  "correlation_new_family_bonus": 4,
+  "minimum_review_score": 35
+}

@@ -1,0 +1,8 @@
+# Isolated sensor-only stack. CICFlowMeter 0.2.0 requires NumPy 1.x;
+# keep it out of the dashboard venv, which needs NumPy 2 for PyArrow.
+numpy>=1.26.2,<2
+pandas>=2.2,<4
+cicflowmeter==0.2.0
+scikit-learn==1.8.0
+joblib>=1.4,<2
+shap==0.46.0

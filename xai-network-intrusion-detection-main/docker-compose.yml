@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  xai-ids:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xai-ids-dashboard
+    ports:
+      # Local only. Put a TLS reverse proxy in front before remote access.
+      - "127.0.0.1:8501:8501"
+    volumes:
+      # Shared named volume; both services run as the unprivileged app user.
+      - sentinelx-runtime:/app/data/runtime
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_HEADLESS=true
+      - PYTHONUNBUFFERED=1
+      - SENTINELX_USERS_DB=/app/data/runtime/users.sqlite3
+      - SENTINELX_ENABLE_LIVE_CAPTURE=1
+      - SENTINELX_CENTRAL_MODE=1
+      - SENTINELX_CENTRAL_DB=/app/data/runtime/central.sqlite3
+    restart: unless-stopped
+    depends_on:
+      central-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  central-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelx-central-ingestion
+    command: ["uvicorn", "central_api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      # Caddy on the host proxies /api/* here; do not publish to the LAN/Internet.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - sentinelx-runtime:/app/data/runtime
+    environment:
+      - SENTINELX_CENTRAL_DB=/app/data/runtime/central.sqlite3
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  default:
+    name: xai-ids-network
+
+volumes:
+  sentinelx-runtime:

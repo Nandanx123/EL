@@ -1,0 +1,14 @@
+{
+  "assets": {
+    "10.0.0.10": {
+      "name": "Replace with monitored server name",
+      "criticality": 5,
+      "internet_facing": false
+    },
+    "192.168.1.25": {
+      "name": "Replace with workstation name",
+      "criticality": 2,
+      "internet_facing": false
+    }
+  }
+}

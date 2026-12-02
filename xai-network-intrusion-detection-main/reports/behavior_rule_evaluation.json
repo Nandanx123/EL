@@ -1,0 +1,56 @@
+{
+  "rows_evaluated": 3119345,
+  "files": [
+    "Friday-WorkingHours-Afternoon-DDos.csv",
+    "Friday-WorkingHours-Afternoon-PortScan.csv",
+    "Friday-WorkingHours-Morning.csv",
+    "Monday-WorkingHours.csv",
+    "Thursday-WorkingHours-Afternoon-Infilteration.csv",
+    "Thursday-WorkingHours-Morning-WebAttacks.csv",
+    "Tuesday-WorkingHours.csv",
+    "Wednesday-workingHours.csv"
+  ],
+  "flows_by_label": {
+    "BENIGN": 2273097,
+    "DDoS/DoS": 380688,
+    "Port Scanning": 158930,
+    "Other Attack": 2013,
+    "Web Attacks": 2180,
+    "UNLABELED": 288602,
+    "Brute Force": 13835
+  },
+  "rule_metrics": {
+    "Port Scanning": {
+      "support": 158930,
+      "rule_signals": 284,
+      "same_flow_label_matches": 0,
+      "benign_trigger_flows": 284,
+      "same_flow_label_match_fraction": 0.0,
+      "same_flow_attack_label_coverage": 0.0
+    },
+    "Brute Force": {
+      "support": 13835,
+      "rule_signals": 466,
+      "same_flow_label_matches": 2,
+      "benign_trigger_flows": 333,
+      "same_flow_label_match_fraction": 0.004291845493562232,
+      "same_flow_attack_label_coverage": 0.00014456089627755693
+    },
+    "DDoS/DoS": {
+      "support": 380688,
+      "rule_signals": 0,
+      "same_flow_label_matches": 0,
+      "benign_trigger_flows": 0,
+      "same_flow_label_match_fraction": null,
+      "same_flow_attack_label_coverage": 0.0
+    }
+  },
+  "benign_rows": 2273097,
+  "interpretation": "Chronological CICIDS benchmark, not independent target-network validation. Signal counts are per emitted flow-row trigger; same-flow label matches are conservative and are not event-level precision/recall. These heuristics are context-only in the product and cannot independently set an attack verdict or create an alert. Flow metadata cannot confirm login failure, exploit payloads, or compromise.",
+  "benign_context_indicators_by_type": {
+    "Web flow burst": 1748,
+    "High packet rate": 922635,
+    "High byte rate": 55734
+  },
+  "benign_context_indicator_rate": 0.4311813354203538
+}

@@ -1,0 +1,37 @@
+{
+  "models": [
+    {
+      "model": "RandomForest",
+      "accuracy": 0.70625,
+      "macro_f1": 0.704948,
+      "mean_fpr": 0.022596,
+      "inference_ms_per_flow": 0.0103,
+      "n_test_samples": 2240,
+      "train_time_s": 0.86
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.709375,
+      "macro_f1": 0.709471,
+      "mean_fpr": 0.022356,
+      "inference_ms_per_flow": 0.006,
+      "n_test_samples": 2240,
+      "train_time_s": 5.04
+    },
+    {
+      "model": "LSTM",
+      "accuracy": 0.69375,
+      "macro_f1": 0.663494,
+      "mean_fpr": 0.023558,
+      "inference_ms_per_flow": 0.1293,
+      "n_test_samples": 2240,
+      "train_time_s": 8.74
+    }
+  ],
+  "dataset": "CICIDS-2017 (synthetic balanced, GitHub Actions generated)",
+  "n_classes": 14,
+  "n_features": 78,
+  "n_train_samples": 11200,
+  "n_test_samples": 2240,
+  "generated_by": "train_artifacts.py v5 via GitHub Actions"
+}

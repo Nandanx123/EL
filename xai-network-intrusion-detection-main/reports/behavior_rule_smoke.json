@@ -1,0 +1,51 @@
+{
+  "rows_evaluated": 16000,
+  "files": [
+    "Friday-WorkingHours-Afternoon-DDos.csv",
+    "Friday-WorkingHours-Afternoon-PortScan.csv",
+    "Friday-WorkingHours-Morning.csv",
+    "Monday-WorkingHours.csv",
+    "Thursday-WorkingHours-Afternoon-Infilteration.csv",
+    "Thursday-WorkingHours-Morning-WebAttacks.csv",
+    "Tuesday-WorkingHours.csv",
+    "Wednesday-workingHours.csv"
+  ],
+  "flows_by_label": {
+    "BENIGN": 15993,
+    "Port Scanning": 7
+  },
+  "rule_metrics": {
+    "Port Scanning": {
+      "support": 7,
+      "rule_alerts": 0,
+      "true_positives": 0,
+      "precision": null,
+      "recall": 0.0,
+      "benign_false_alerts": 0
+    },
+    "Brute Force": {
+      "support": 0,
+      "rule_alerts": 5,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": null,
+      "benign_false_alerts": 5
+    },
+    "DDoS/DoS": {
+      "support": 0,
+      "rule_alerts": 0,
+      "true_positives": 0,
+      "precision": null,
+      "recall": null,
+      "benign_false_alerts": 0
+    }
+  },
+  "benign_review_signals_by_rate_or_web_rule": {
+    "Web flow burst": 14,
+    "High packet rate": 5726,
+    "High byte rate": 551
+  },
+  "benign_rows": 15993,
+  "benign_rate_or_web_review_rate": 0.39335959482273497,
+  "interpretation": "This is a chronological CICIDS benchmark of flow patterns, not independent target-network validation. A flow pattern cannot confirm login failure, application exploit content, or compromise. Web flow bursts are intentionally not labeled Web Attacks."
+}

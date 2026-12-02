@@ -1,0 +1,9 @@
+{
+  "model": "LSTM",
+  "accuracy": 0.69375,
+  "macro_f1": 0.663494,
+  "mean_fpr": 0.023558,
+  "inference_ms_per_flow": 0.1293,
+  "n_test_samples": 2240,
+  "train_time_s": 8.74
+}

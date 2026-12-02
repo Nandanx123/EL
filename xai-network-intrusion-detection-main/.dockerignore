@@ -1,0 +1,23 @@
+.git
+.venv
+.sensor-venv
+.sensor-control.token
+venv
+__pycache__
+*.py[cod]
+.env
+.env.*
+secrets.yaml
+data/live
+data/raw
+data/*.csv
+data/users.sqlite3
+data/runtime
+models/live
+notebooks
+tests
+*.pcap
+*.pcapng
+
+# Keep local Streamlit secrets out of container build context.
+.streamlit/secrets.toml
