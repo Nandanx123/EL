@@ -1,0 +1,147 @@
+{
+  "independent_of_training_files": true,
+  "training_files": [
+    "Friday-WorkingHours-Afternoon-DDos.csv",
+    "Friday-WorkingHours-Morning.csv",
+    "Monday-WorkingHours.csv"
+  ],
+  "evaluation_files": [
+    "Friday-WorkingHours-Afternoon-PortScan.csv",
+    "Thursday-WorkingHours-Afternoon-Infilteration.csv",
+    "Thursday-WorkingHours-Morning-WebAttacks.csv",
+    "Tuesday-WorkingHours.csv",
+    "Wednesday-workingHours.csv"
+  ],
+  "exact_training_feature_overlaps_removed": 12034,
+  "finite_nonoverlap_rows_before_sampling": 1869739,
+  "sampled_evaluation_rows": 18047,
+  "known_family_classification": {
+    "accuracy_including_review_abstentions": 0.8192081016020586,
+    "macro_f1_including_review_abstentions": 0.22553590200649024,
+    "confusion_matrix_labels": [
+      "BENIGN",
+      "DDoS/DoS",
+      "Other Attack",
+      "REVIEW"
+    ],
+    "confusion_matrix": [
+      [
+        9869,
+        1,
+        53,
+        77
+      ],
+      [
+        1994,
+        0,
+        0,
+        6
+      ],
+      [
+        16,
+        0,
+        0,
+        31
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.8307938378651402,
+        "recall": 0.9869,
+        "f1-score": 0.9021436080259609,
+        "support": 10000.0
+      },
+      "DDoS/DoS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2000.0
+      },
+      "Other Attack": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 47.0
+      },
+      "REVIEW": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.8192081016020586,
+      "macro avg": {
+        "precision": 0.20769845946628504,
+        "recall": 0.246725,
+        "f1-score": 0.22553590200649024,
+        "support": 12047.0
+      },
+      "weighted avg": {
+        "precision": 0.6896271585167594,
+        "recall": 0.8192081016020586,
+        "f1-score": 0.7488533311413306,
+        "support": 12047.0
+      }
+    },
+    "rows": 12047
+  },
+  "binary_alert_metrics": {
+    "benign_false_alert_rate": 0.0131,
+    "known_attack_alert_rate": 0.0180752320468979,
+    "unknown_attack_review_rate": 0.004,
+    "unknown_attack_forced_known_family_rate": 0.0013333333333333333
+  },
+  "unseen_attack_families": {
+    "Port Scanning": 2000,
+    "Web Attacks": 2000,
+    "Brute Force": 2000
+  },
+  "risk_triage_by_label": {
+    "BENIGN": {
+      "mean_triage_score": 0.49,
+      "high_or_critical_share": 0.0,
+      "rows": 10000
+    },
+    "Brute Force": {
+      "mean_triage_score": 0.0,
+      "high_or_critical_share": 0.0,
+      "rows": 2000
+    },
+    "DDoS/DoS": {
+      "mean_triage_score": 0.1,
+      "high_or_critical_share": 0.0,
+      "rows": 2000
+    },
+    "Other Attack": {
+      "mean_triage_score": 21.4,
+      "high_or_critical_share": 0.0,
+      "rows": 47
+    },
+    "Port Scanning": {
+      "mean_triage_score": 0.25,
+      "high_or_critical_share": 0.001,
+      "rows": 2000
+    },
+    "Web Attacks": {
+      "mean_triage_score": 0.25,
+      "high_or_critical_share": 0.0,
+      "rows": 2000
+    }
+  },
+  "interpretation": "Research evaluation only. File separation and duplicate removal reduce leakage; dataset transfer does not establish real-network performance. Unseen-family review and risk triage are signals, not proof of attacks or calibrated business impact.",
+  "capture_generalization_gate": {
+    "status": "failed",
+    "criteria": {
+      "minimum_known_attack_alert_rate": 0.5,
+      "maximum_benign_false_alert_rate": 0.05,
+      "basis": "Project research gate only; not an industry-standard production threshold."
+    },
+    "note": "Passing is necessary for this project demo, not sufficient evidence of production readiness."
+  }
+}

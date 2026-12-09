@@ -1,0 +1,11 @@
+# Rename this file to Caddyfile and replace the hostname with a DNS name that
+# points to this Windows server. Keep Streamlit bound to 127.0.0.1:8501.
+sentinelx.example.com {
+    encode zstd gzip
+    handle_path /api/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8501
+    }
+}

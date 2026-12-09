@@ -1,0 +1,211 @@
+{
+  "independent_of_training_files": false,
+  "training_files": [
+    "Friday-WorkingHours-Afternoon-DDos.csv",
+    "Friday-WorkingHours-Afternoon-PortScan.csv",
+    "Friday-WorkingHours-Morning.csv",
+    "Monday-WorkingHours.csv",
+    "Thursday-WorkingHours-Afternoon-Infilteration.csv",
+    "Thursday-WorkingHours-Morning-WebAttacks.csv",
+    "Tuesday-WorkingHours.csv",
+    "Wednesday-workingHours.csv"
+  ],
+  "evaluation_files": [
+    "Friday-WorkingHours-Afternoon-DDos.csv",
+    "Friday-WorkingHours-Afternoon-PortScan.csv",
+    "Friday-WorkingHours-Morning.csv",
+    "Monday-WorkingHours.csv",
+    "Thursday-WorkingHours-Afternoon-Infilteration.csv",
+    "Thursday-WorkingHours-Morning-WebAttacks.csv",
+    "Tuesday-WorkingHours.csv",
+    "Wednesday-workingHours.csv"
+  ],
+  "exact_training_feature_overlaps_removed": 101900,
+  "finite_nonoverlap_rows_before_sampling": 2725976,
+  "sampled_evaluation_rows": 24863,
+  "known_family_classification": {
+    "accuracy_including_review_abstentions": 0.9855608735872582,
+    "macro_f1_including_review_abstentions": 0.8321222310477874,
+    "confusion_matrix_labels": [
+      "BENIGN",
+      "Brute Force",
+      "DDoS/DoS",
+      "Other Attack",
+      "Port Scanning",
+      "REVIEW",
+      "Web Attacks"
+    ],
+    "confusion_matrix": [
+      [
+        15668,
+        0,
+        12,
+        123,
+        0,
+        191,
+        6
+      ],
+      [
+        0,
+        2000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        8,
+        0,
+        3987,
+        0,
+        1,
+        0,
+        4
+      ],
+      [
+        5,
+        0,
+        0,
+        385,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        0,
+        1997,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        4,
+        0,
+        0,
+        0,
+        467
+      ]
+    ],
+    "per_class": {
+      "BENIGN": {
+        "precision": 0.9989161619381575,
+        "recall": 0.97925,
+        "f1-score": 0.9889853242859398,
+        "support": 16000.0
+      },
+      "Brute Force": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2000.0
+      },
+      "DDoS/DoS": {
+        "precision": 0.9957542457542458,
+        "recall": 0.99675,
+        "f1-score": 0.9962518740629686,
+        "support": 4000.0
+      },
+      "Other Attack": {
+        "precision": 0.7578740157480315,
+        "recall": 0.9871794871794872,
+        "f1-score": 0.8574610244988864,
+        "support": 390.0
+      },
+      "Port Scanning": {
+        "precision": 0.9994994994994995,
+        "recall": 0.9985,
+        "f1-score": 0.9989994997498749,
+        "support": 2000.0
+      },
+      "REVIEW": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "Web Attacks": {
+        "precision": 0.9790356394129979,
+        "recall": 0.9873150105708245,
+        "f1-score": 0.9831578947368421,
+        "support": 473.0
+      },
+      "accuracy": 0.9855608735872582,
+      "macro avg": {
+        "precision": 0.8187256517647045,
+        "recall": 0.8498563568214731,
+        "f1-score": 0.8321222310477874,
+        "support": 24863.0
+      },
+      "weighted avg": {
+        "precision": 0.9943823873470854,
+        "recall": 0.9855608735872582,
+        "f1-score": 0.9896720093348251,
+        "support": 24863.0
+      }
+    },
+    "rows": 24863
+  },
+  "binary_alert_metrics": {
+    "benign_false_alert_rate": 0.02075,
+    "known_attack_alert_rate": 0.9980819135732821,
+    "unknown_attack_review_rate": null,
+    "unknown_attack_forced_known_family_rate": null
+  },
+  "unseen_attack_families": {},
+  "risk_triage_by_label": {
+    "BENIGN": {
+      "mean_triage_score": 0.79,
+      "high_or_critical_share": 6.25E-05,
+      "rows": 16000
+    },
+    "Brute Force": {
+      "mean_triage_score": 61.84,
+      "high_or_critical_share": 0.0,
+      "rows": 2000
+    },
+    "DDoS/DoS": {
+      "mean_triage_score": 71.7,
+      "high_or_critical_share": 0.9925,
+      "rows": 4000
+    },
+    "Other Attack": {
+      "mean_triage_score": 50.72,
+      "high_or_critical_share": 0.0,
+      "rows": 390
+    },
+    "Port Scanning": {
+      "mean_triage_score": 44.94,
+      "high_or_critical_share": 0.0005,
+      "rows": 2000
+    },
+    "Web Attacks": {
+      "mean_triage_score": 71.26,
+      "high_or_critical_share": 0.9788583509513742,
+      "rows": 473
+    }
+  },
+  "interpretation": "Research evaluation only. File separation and duplicate removal reduce leakage; dataset transfer does not establish real-network performance. Unseen-family review and risk triage are signals, not proof of attacks or calibrated business impact.",
+  "capture_generalization_gate": {
+    "status": "not_independent",
+    "criteria": {
+      "minimum_known_attack_alert_rate": 0.5,
+      "maximum_benign_false_alert_rate": 0.05,
+      "basis": "Project research gate only; not an industry-standard production threshold."
+    },
+    "note": "This diagnostic reuses training capture files. It is not an independent-capture validation result."
+  }
+}

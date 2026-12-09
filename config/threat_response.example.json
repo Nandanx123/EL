@@ -1,0 +1,6 @@
+{
+  "provider": "virustotal",
+  "api_key_environment_variable": "SENTINELX_VIRUSTOTAL_API_KEY",
+  "automatic_lookup": "Only High/Critical Likely attack flows are checked; at most three new public destinations per dashboard refresh.",
+  "response": "An administrator can add a temporary outbound Windows Firewall block. Optional automatic local containment is disabled by default and triggers only after a configurable count of High/Critical model-review flows to one public destination in a time window."
+}

@@ -1,0 +1,9 @@
+{
+  "model": "XGBoost",
+  "accuracy": 0.709375,
+  "macro_f1": 0.709471,
+  "mean_fpr": 0.022356,
+  "inference_ms_per_flow": 0.006,
+  "n_test_samples": 2240,
+  "train_time_s": 5.04
+}
