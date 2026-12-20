@@ -26,150 +26,108 @@ What You Need Before Starting
 
 Operating System: Windows 10/11 is recommended (especially for live packet capture). Linux/macOS work for Demo Mode and tests.
 
-Python: Install Python 3.11 or 3.12.
+Git: To clone the repository.
 
-For Live Capture Only (Optional):
+Python 3.11 or 3.12: Recommended for compatibility with all packages.
 
-On Windows, install Npcap (enable WinPcap API-compatible mode if asked).
+Npcap (only if you want Live Capture on Windows): Download from https://npcap.com/ and install with WinPcap API-compatible mode checked.
 
-On Linux, install libpcap.
+Docker (optional): Only needed if running with docker-compose.yml.
 
-Optional Tools:
+Quick Start (Windows — Demo Mode)
 
-Google Chrome or Microsoft Edge (if you want the browser extension).
-
-Docker (if you prefer running containers).
-
-How to Run Locally (Windows Quick Start)
-
-SentinelX uses two separate Python environments on Windows so the packet-capture tool (cicflowmeter) and the dashboard (streamlit) don't conflict with each other.
-
-1. Download the project
+1. Clone the repository
 
 git clone https://github.com/nandanx123/el.git
 cd el
 
 
-2. Set up the Dashboard environment
+2. Set up the dashboard environment (.venv)
 
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_windows.ps1
 
 
-3. Create your login account
+3. Create your admin login
 
-There is no default password. Create an admin account (password must be at least 12 characters):
+(Passwords must be at least 12 characters)
 
 .\.venv\Scripts\python.exe scripts\manage_users.py create --role admin
 
 
-4. Start the Dashboard (Demo Mode)
+4. Start the dashboard
 
-.\scripts\run_sentinelx_windows.ps1 -DisableLiveCapture
+.\.venv\Scripts\run_sentinelx_windows.ps1 -DisableLiveCapture
 
 
-Open http://127.0.0.1:8501 in your browser and sign in!
+Open http://127.0.0.1:8501 in your browser and sign in.
 
-Optional: Enable Live Packet Capture (Windows)
+Live Packet Capture Setup (Optional — Windows)
+
+Important: SentinelX uses a separate .sensor-venv environment for live capture so packet-capture dependencies don't conflict with the dashboard.
 
 1. Install Npcap
 
-Download and install Npcap on your Windows machine.
+Download and install from https://npcap.com/ (enable WinPcap API-compatible mode).
 
-2. Set up the separate sensor environment
+2. Set up the sensor environment (.sensor-venv)
 
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup_sensor_windows.ps1
 
 
-3. Start the sensor agent (Administrator PowerShell)
+3. Start the local sensor agent (Administrator PowerShell)
 
-Open an Administrator PowerShell window and keep it open while capturing:
+Keep this terminal open while capturing:
 
 .\scripts\run_sensor_windows.ps1
 
 
-4. Start the Dashboard with live capture enabled
-
-In a normal PowerShell window:
+4. Start the dashboard (Normal PowerShell)
 
 .\scripts\run_sentinelx_windows.ps1
 
 
-Optional: API Keys & Extra Features
+Open http://127.0.0.1:8501, log in, and switch to Live Monitor Mode.
 
-Create a .env file in the project folder if you want to turn on these extras:
+Remote Multi-Sensor & Central API (Optional)
 
-Gemini AI triage: GEMINI_API_KEY=your_key
+Run central_api.py on a central server and connect remote Windows sensors:
 
-VirusTotal lookups: SENTINELX_THREAT_INTEL_PROVIDER=virustotal and SENTINELX_VIRUSTOTAL_API_KEY=your_key
+# On the server: enroll a sensor
+.\.venv\Scripts\python.exe scripts\manage_sensors.py create --name "Office sensor" --owner "admin"
 
-AbuseIPDB lookups: SENTINELX_THREAT_INTEL_PROVIDER=abuseipdb and SENTINELX_ABUSEIPDB_API_KEY=your_key
-
-Browser Extension Setup:
-Open chrome://extensions (or edge://extensions), turn on Developer mode, click Load unpacked, and select the browser_extension/ folder.
-
-Multi-Sensor Mode (Advanced)
-
-If you want one central dashboard receiving traffic from multiple computers:
-
-1. Create a sensor ID & token (on the server)
-
-.\.venv\Scripts\python.exe scripts\manage_sensors.py create --name "Office PC" --owner "your_admin_user"
-
-
-2. Start the Central API (Terminal 1)
-
+# On the server: start Central API + Dashboard
 .\scripts\run_central_api_windows.ps1
-
-
-3. Start the Dashboard in Central Mode (Terminal 2)
-
 .\scripts\run_sentinelx_windows.ps1 -CentralMode
 
-
-4. Connect the remote Windows computer (Administrator PowerShell)
-
+# On the remote Windows sensor (Administrator PowerShell)
 .\scripts\run_remote_sensor_windows.ps1
 
 
-(See Caddyfile.example for HTTPS setup and docker-compose.yml for Docker.)
+Optional API Keys (.env)
 
-Running Tests & Training Models
+To enable AI triage or threat-intel lookups, set these environment variables (or add them to a .env file in the root folder):
 
-Run tests
+GEMINI_API_KEY=your_gemini_key_here
+SENTINELX_THREAT_INTEL_PROVIDER=virustotal
+SENTINELX_VIRUSTOTAL_API_KEY=your_virustotal_key_here
+
+
+Running Tests
 
 PYTHONPATH=. python -m pytest tests/ -v --tb=short
 
 
-Regenerate demo models & sample data
+Project Structure
 
-python scripts\bootstrap_artifacts.py --skip-lstm
-python scripts\generate_samples.py --rows 200 --out data\samples\sample_200rows.csv
-
-
-Train & evaluate the live classifier
-
-See scripts/fetch_cicids2017_flows.py, scripts/train_live_classifier.py, and scripts/evaluate_live_classifier.py. Results are saved in reports/ and summarized in docs/OBJECTIVE_STATUS.md.
-
-Project Folder Map
-
-dashboard/ — Streamlit web UI (app.py, theme, and XAI/comparison pages)
-
-central_api.py — API server for receiving data from remote sensors
-
-sensor_service.py — Live packet capture service
-
-src/ — Core code (preprocessing, ML models, SHAP/LIME, risk scoring, auth, threat intel)
-
-models/ — Saved demo models and live classifier (live_candidate_capture/)
-
-data/ — Processed datasets and ready-to-use sample CSVs (data/samples/)
-
-config/ — Risk scoring rules and asset/response templates
-
-browser_extension/ — Chrome/Edge website domain checker
-
-scripts/ — Setup, startup, user/sensor management, and training scripts
-
-docs/ & reports/ — Architecture notes, API docs, and evaluation results
-
-tests/ — Automated tests
+el/
+├── central_api.py          # FastAPI server for remote sensors
+├── sensor_service.py       # Live packet capture sensor
+├── dashboard/              # Streamlit SOC UI (app.py, pages/)
+├── src/                    # ML models, preprocessing, SHAP/LIME & utilities
+├── scripts/                # Windows setup/run scripts & CLI tools
+├── models/                 # Pre-trained demo models & live_candidate_capture/
+├── data/                   # Processed data & sample CSVs
+├── config/                 # Risk policy & example inventory configs
+├── browser_extension/      # Chrome/Edge website monitor extension
+├── docs/                   # Architecture & API reference
+└── tests/                  # Pytest test suite
